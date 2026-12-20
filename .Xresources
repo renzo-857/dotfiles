@@ -1,2 +1,2 @@
-XTerm.vt100.foreground: white
-XTerm.vt100.background: black
+XTerm*background: black
+XTerm*foreground: white
