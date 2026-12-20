@@ -26,5 +26,6 @@ if [ -d "$HOME/.local/bin" ] ; then
     PATH="$HOME/.local/bin:$PATH"
 fi
 
-# Created by `pipx` on 2026-06-14 00:10:31
+# Created by `pipx` on 2026-11-24 12:46:16
 export PATH="$PATH:/home/renzo/.local/bin"
+. "/home/renzo/.deno/env"

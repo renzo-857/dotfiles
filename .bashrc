@@ -8,18 +8,6 @@ case $- in
       *) return;;
 esac
 
-# tmux env
-if command -v tmux &> /dev/null \
-  && [[ $- == *i* ]] \
-  && [ -t 0 ] && [ -t 1 ] \
-  && [[ ! "$TERM" =~ screen ]] \
-  && [[ ! "$TERM" =~ tmux ]] \
-  && [ -z "$TMUX" ] \
-  && [ -z "$NO_TMUX" ] \
-  && { [ -n "$DISPLAY" ] || [ -n "$WAYLAND_DISPLAY" ]; }; then
-  exec tmux && exit
-fi
-
 # don't put duplicate lines or lines starting with space in the history.
 # See bash(1) for more options
 HISTCONTROL=ignoreboth
@@ -100,9 +88,9 @@ fi
 #export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
 
 # some more ls aliases
-alias l='ls -l'
-alias la='ls -a'
-alias ll='ls -al'
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
 
 # Add an "alert" alias for long running commands.  Use like so:
 #   sleep 10; alert
@@ -128,77 +116,15 @@ if ! shopt -oq posix; then
   fi
 fi
 
-# disable freeze
-stty -ixon
-
-# environment variables
-export PATH="$PATH:/home/renzo/.local/bin"
-export TERM="tmux-256color"
-export EDITOR="nano"
-export VISUAL="nano"
-export PAGER="less"
-
-# custom prompt
-PS1='\[\e[92;1m\]\u\[\e[0m\] \[\e[2m\]@\[\e[0m\] \[\e[92;1m\]\h\[\e[0m\] \[\e[2m\]|\[\e[0m\] \[\e[92;1m\]\d\[\e[0m\] \[\e[92;1m\]\t\[\e[0m\] \[\e[2m\]|\[\e[0m\] \[\e[92;1m\]\w\n\[\e[0;2m\]\$\[\e[0m\] '
-
 # custom aliases
 alias c='clear'
 alias q='exit'
-alias rt='gio trash'
-alias ..='cd ..'
-alias ...='cd ../..'
-alias ....='cd ../../../'
-alias uping='ping -c 4 1.1.1.1'
-alias uupdate='sudo apt-get update && apt-get upgrade --simulate'
-alias uupgrade='sudo bash -c "apt-get update && apt-get dist-upgrade -y && flatpak update"'
-alias uupy='echo "later..."'
-alias uclean='sudo bash -c "apt-get autoremove && apt-get autoclean && aptitude purge ~c"'
-alias ufix='sudo bash -c "dpkg --configure -a && apt-get install -f"'
-alias uscan='sudo debsums -s'
+alias uupgrade='sudo bash -c "apt-get update -y && apt-get upgrade -y && apt-get dist-upgrade -y && snap refresh && flatpak update"'
 alias urelupgrade='sudo do-release-upgrade'
-alias sleep='systemctl suspend'
-alias deepsleep='sudo systemctl hibernate'
+alias uclean='sudo bash -c "apt-get autoremove && apt-get autoclean && aptitude purge ~c"'
+alias uscan='sudo bash -c "dpkg --audit && apt-get check && debsums -s"'
+alias ufix='sudo bash -c "dpkg --configure -a && apt-get install -f"'
 
-# wsl aliases
-alias wslq='wsl.exe --shutdown'
-
-# docker aliases
-alias dockeri='docker images'
-alias dockerp='docker ps'
-alias dockers='docker start $(docker ps -aq)'
-alias dockerq='docker stop $(docker ps -q)'
-
-# frappe env
-export ERPNEXT_VERSION="version-16"
-
-# >>> comfort-shell >>>
-export PATH="$HOME/bin:$PATH"
-# Load Homebrew (idempotent; covers non-login shells).
-if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
-  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-elif [ -x "$HOME/.linuxbrew/bin/brew" ]; then
-  eval "$("$HOME/.linuxbrew/bin/brew" shellenv)"
-fi
-# Prompt
-if command -v starship >/dev/null 2>&1; then
-  eval "$(starship init bash)"
-fi
-# Integrations
-command -v direnv >/dev/null 2>&1 && eval "$(direnv hook bash)"
-command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash)"
-# Modern aliases
-command -v eza >/dev/null 2>&1 && alias ls="eza --icons" && alias ll="eza -la --icons --git" && alias lt="eza --tree"
-command -v bat >/dev/null 2>&1 && alias cat="bat"
-command -v rg >/dev/null 2>&1 && alias grep="rg"
-command -v fd >/dev/null 2>&1 && alias find="fd"
-# Git shortcuts
-alias gs="git status"
-alias ga="git add"
-alias gc="git commit"
-alias gp="git push"
-# <<< comfort-shell <<<
-
-# nvm env
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# Created by `pipx`
+export PATH="$PATH:/home/renzo/.local/bin"
+. "/home/renzo/.deno/env"

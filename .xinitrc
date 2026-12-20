@@ -1,1 +1,1 @@
-openbox-session
+icewm-session
