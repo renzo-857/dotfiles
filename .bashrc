@@ -124,6 +124,8 @@ alias urelupgrade='sudo do-release-upgrade'
 alias uclean='sudo bash -c "apt-get autoremove && apt-get autoclean && aptitude purge ~c"'
 alias uscan='sudo bash -c "dpkg --audit && apt-get check && debsums -s"'
 alias ufix='sudo bash -c "dpkg --configure -a && apt-get install -f"'
+alias sleep='systemctl suspend'
+alias deepsleep='sudo systemctl hibernate'
 
 # Created by `pipx`
 export PATH="$PATH:/home/renzo/.local/bin"
